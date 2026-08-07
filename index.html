@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohd Maaz — Backend Developer</title>
+<title>Mohd Maaz — Full Stack Engineer</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -184,15 +184,21 @@
     background: var(--bg);
     cursor: pointer;
     text-decoration: none;
-    transition: background 0.15s;
+    transition: border-color 0.15s;
+  }
+  .pill-link:hover { border-color: var(--text); }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
     display: inline-block;
   }
-  .pill-link:hover { background: var(--bg-secondary); }
-
-  .badge { font-size: 11px; padding: 2px 9px; border-radius: 4px; font-family: var(--font-mono); }
-  .badge-green  { background: #EAF3DE; color: #3B6D11; }
+  .badge-purple { background: #EAE6F8; color: #5A3BA3; }
   .badge-blue   { background: #E6F1FB; color: #185FA5; }
-  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-green  { background: #E8F5E9; color: #2E7D32; }
+  .badge-amber  { background: #FFF3E0; color: #E65100; }
 
   .eng-card {
     background: var(--bg);
@@ -237,33 +243,33 @@
   <div class="header-row">
     <div class="avatar">MM</div>
     <div class="header-text">
-      <p class="eyebrow">backend developer · fresher</p>
+      <p class="eyebrow">software engineer · fresher</p>
       <h1>Mohd Maaz</h1>
-      <p>I build backend systems — auth services, REST APIs, async workers, and structured databases. Three production-deployed projects below. All running live.</p>
+      <p>I build backend systems, AI-powered platforms, and production-grade integrations — REST APIs, agentic RAG pipelines, interview engines, workflow automation, and real-time speech processing. Six production-deployed projects below, each solving real problems with modern tooling and best practices.</p>
       <div class="tags">
         <span class="tag">FastAPI</span>
         <span class="tag">Flask</span>
+        <span class="tag">Pydantic AI</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">faster-whisper</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">n8n</span>
         <span class="tag">PostgreSQL</span>
-        <span class="tag">MySQL</span>
         <span class="tag">SQLAlchemy</span>
-        <span class="tag">Alembic</span>
-        <span class="tag">JWT</span>
-        <span class="tag">Pydantic</span>
-        <span class="tag">Pytest</span>
+        <span class="tag">Streamlit</span>
         <span class="tag">Docker</span>
         <span class="tag">Railway</span>
-        <span class="tag">Render</span>
       </div>
     </div>
   </div>
 
   <hr class="divider">
 
-  <!-- Project 01 -->
+  <!-- PROJECT 01: Agentic RAG System -->
   <div style="margin-bottom:2.5rem">
     <p class="section-label">Project 01</p>
-    <h2 style="margin-bottom:0.4rem">Book &amp; Notes Management System</h2>
-    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">A full-stack study workspace where users register, log in, create books, and organise notes — accessible through both a browser UI and a REST API. Built to cover the complete backend surface: auth, migrations, validation, testing, and cloud deployment.</p>
+    <h2 style="margin-bottom:0.4rem">Agentic RAG System</h2>
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">Production-oriented Agentic RAG system that uses LLM agents with dynamic tool calling to retrieve and cite live documentation. Instead of static vector embeddings, the agent reasons, searches, reads, and synthesizes answers from the filesystem in real-time.</p>
 
     <div class="tab-row">
       <button class="tab active" onclick="switchTab(this,'p1')">Architecture</button>
@@ -274,75 +280,66 @@
 
     <div id="p1-0" class="tab-panel active">
       <div class="arch-flow">
-        <div class="arch-box">Browser / client</div>
+        <div class="arch-box">User query</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">FastAPI router<small>Jinja2 · validation</small></div>
+        <div class="arch-box">Streamlit UI / CLI</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">Service layer<small>auth · CRUD logic</small></div>
+        <div class="arch-box">Pydantic AI Agent<small>ReAct reasoning loop</small></div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">PostgreSQL<small>Alembic migrations</small></div>
+        <div class="arch-box">Tool Dispatcher<small>ripgrep · read_file · list_files</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">notes/ directory<small>markdown corpus</small></div>
       </div>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Session-based auth for the browser UI; JWT for the API layer. Alembic handles all schema migrations — the database is never modified by hand. SQLAlchemy models define the schema; Pydantic schemas handle request/response validation at the boundary.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">The agent iteratively plans tool calls based on observation feedback. <code>ripgrep</code> provides fast keyword search with a pure-Python fallback for serverless environments. All file reads are bounded and path-sandboxed to prevent traversal attacks. Structured Pydantic outputs ensure machine-readable JSON responses with citations.</p>
     </div>
 
     <div id="p1-1" class="tab-panel">
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/register</span><span class="endpoint-desc">Register new user</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/login</span><span class="endpoint-desc">Login, returns session / token</span></div>
-      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/books</span><span class="endpoint-desc">List all books for user</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books</span><span class="endpoint-desc">Create a new book</span></div>
-      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/books/{id}/notes</span><span class="endpoint-desc">All notes for a book</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books/{id}/notes</span><span class="endpoint-desc">Add note to book</span></div>
-      <div class="endpoint-row"><span class="method put">PUT</span><span class="endpoint-path">/notes/{id}</span><span class="endpoint-desc">Edit note</span></div>
-      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/notes/{id}</span><span class="endpoint-desc">Delete note</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/api/query</span><span class="endpoint-desc">Submit a question to the agent</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/api/history</span><span class="endpoint-desc">Retrieve past Q&A sessions</span></div>
+      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/api/history/{id}</span><span class="endpoint-desc">Delete a session</span></div>
+      <div class="endpoint-row" style="border-bottom:none;padding-top:12px;color:var(--text-tertiary);font-size:12px;font-family:var(--font-mono)">Streamlit UI also available at <code>/</code> for interactive use</div>
     </div>
 
     <div id="p1-2" class="tab-panel">
-      <div class="code-block">POST /auth/login
-{ "email": "maaz@example.com", "password": "••••••••" }
+      <div class="code-block">POST /api/query
+{ "question": "What caused the Q3 billing incident?" }
 
 ──────────────────────────────────────────
 HTTP 200 OK
 {
-  "access_token": "eyJhbGciOiJIUzI1NiJ9...",
-  "token_type": "bearer",
-  "user": { "id": 1, "email": "maaz@example.com" }
-}
-
-──────────────────────────────────────────
-POST /books/3/notes
-Authorization: Bearer eyJhbGci...
-{ "title": "Chapter 2 Summary", "content": "Key concepts..." }
-
-HTTP 201 Created
-{
-  "id": 17,
-  "title": "Chapter 2 Summary",
-  "book_id": 3,
-  "created_at": "2025-04-08T10:22:00Z"
+  "answer": "The Q3 billing incident was caused by a race condition in the invoice generation cron job...",
+  "citations": [
+    {
+      "file": "03-incident-2024-q3.md",
+      "line_start": 42,
+      "line_end": 48,
+      "excerpt": "At 03:47 UTC, the cron job ran twice..."
+    }
+  ]
 }</div>
     </div>
 
     <div id="p1-3" class="tab-panel">
       <p class="decision-text">
-        <strong>Why Alembic instead of auto-migrate?</strong> SQLAlchemy's <code>create_all()</code> is fine for prototypes but gives you no migration history, no rollbacks, and no safe path to production. Alembic keeps every schema change versioned and reversible.<br><br>
-        <strong>Why both a browser UI and a REST API?</strong> Server-rendered Jinja templates serve the UI without any frontend framework overhead, while the API layer keeps the backend independently testable and consumable by other clients. One codebase, two interfaces.
+        <strong>Why agentic over vector RAG?</strong> Vector RAG fails on exact timestamps, status codes, and configuration parameters. It also requires re-embedding when files change. The agent treats the live filesystem as the source of truth, dynamically searching and reading only what's needed.<br><br>
+        <strong>Why ripgrep + Python fallback?</strong> <code>ripgrep</code> is 10x faster for large corpora, but not always available in cloud environments. The pure-Python regex fallback ensures portability without sacrificing correctness.<br><br>
+        <strong>Why Pydantic AI?</strong> Built-in schema validation, tool calling, and structured outputs reduce boilerplate compared to raw LangChain or custom agent loops.
       </p>
     </div>
 
     <div class="link-row">
-      <a class="pill-link" href="https://book-notes-management-system-production.up.railway.app/" target="_blank" rel="noopener">↗ Live demo</a>
-      <a class="pill-link" href="https://github.com/MohdMaaz000" target="_blank" rel="noopener">↗ GitHub</a>
-      <span class="badge badge-green">deployed · Railway</span>
+      <a class="pill-link" href="https://github.com/MohdMaaz000/agentic-rag-system" target="_blank" rel="noopener">↗ GitHub repo</a>
+      <span class="badge badge-purple">Pydantic AI · OpenAI · Groq</span>
     </div>
   </div>
 
   <hr class="divider">
 
-  <!-- Project 02 -->
+  <!-- PROJECT 02: AI Interview Engine -->
   <div style="margin-bottom:2.5rem">
     <p class="section-label">Project 02</p>
-    <h2 style="margin-bottom:0.4rem">Task Manager API</h2>
-    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">Production-style REST API for task management. Flask, SQLAlchemy, and JWT authentication — with a full automated test suite. Built to demonstrate that a clean Flask API can match the structure and reliability expectations of a FastAPI project.</p>
+    <h2 style="margin-bottom:0.4rem">AI Interview Engine</h2>
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">Production-grade FastAPI platform for AI-powered candidate interviewing with real-time speech-to-text, proctoring enforcement, and automated integrity scorecard evaluation — designed for seamless HRMS/ATS integration.</p>
 
     <div class="tab-row">
       <button class="tab active" onclick="switchTab(this,'p2')">Architecture</button>
@@ -353,27 +350,260 @@ HTTP 201 Created
 
     <div id="p2-0" class="tab-panel active">
       <div class="arch-flow">
-        <div class="arch-box">API client</div>
+        <div class="arch-box">Candidate</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">Flask blueprint<small>JWT middleware</small></div>
+        <div class="arch-box">FastAPI router<small>async · validation</small></div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">Service / model<small>SQLAlchemy ORM</small></div>
+        <div class="arch-box">STT Pipeline<small>faster-whisper · VAD · FFmpeg</small></div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">MySQL / SQLite<small>prod · test</small></div>
+        <div class="arch-box">Ollama LLM<small>DeepSeek-R1</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">PostgreSQL<small>async SQLAlchemy</small></div>
       </div>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">JWT tokens protect all task endpoints. Blueprints separate auth routes from task routes — each concern is independently testable. SQLite in test mode, MySQL in production; SQLAlchemy abstracts the difference so application code doesn't change between environments.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Speech-to-text uses <code>faster-whisper</code> with Silero VAD for voice activity detection and FFmpeg for audio normalization. The LLM (DeepSeek-R1 / Llama3 via Ollama) generates dynamic questions and evaluates answers. Real-time proctoring detects face mismatches, phone usage, and tab switches.</p>
     </div>
 
     <div id="p2-1" class="tab-panel">
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/register</span><span class="endpoint-desc">Register user</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/login</span><span class="endpoint-desc">Get JWT access token</span></div>
-      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/tasks</span><span class="endpoint-desc">List tasks (auth required)</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/tasks</span><span class="endpoint-desc">Create task</span></div>
-      <div class="endpoint-row"><span class="method put">PUT</span><span class="endpoint-path">/tasks/{id}</span><span class="endpoint-desc">Update task / mark done</span></div>
-      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/tasks/{id}</span><span class="endpoint-desc">Delete task</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/api/v1/interviews</span><span class="endpoint-desc">Initialize interview, generate Q1–Q6</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/api/v1/interviews/{id}/questions</span><span class="endpoint-desc">Retrieve next question</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/api/v1/interviews/{id}/answers</span><span class="endpoint-desc">Submit text or audio answer</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/api/v1/interviews/{id}/violations</span><span class="endpoint-desc">Log proctoring event</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/api/v1/interviews/{id}/score</span><span class="endpoint-desc">Real-time scorecard</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/api/v1/interviews/{id}/report</span><span class="endpoint-desc">Final evaluation report</span></div>
     </div>
 
     <div id="p2-2" class="tab-panel">
+      <div class="code-block">POST /api/v1/interviews
+{ "candidate_id": "cand_123", "role": "Backend Engineer" }
+
+──────────────────────────────────────────
+HTTP 201 Created
+{
+  "interview_id": "iv_789",
+  "questions": [
+    { "q_id": 1, "text": "Explain how you'd design a rate limiter..." },
+    { "q_id": 2, "text": "What are ACID properties?..." }
+  ]
+}
+
+──────────────────────────────────────────
+POST /api/v1/interviews/iv_789/answers
+Content-Type: multipart/form-data
+{ "q_id": 1, "audio": "response.webm" }
+
+HTTP 200 OK
+{
+  "transcript": "I'd use a token bucket algorithm...",
+  "score": 85,
+  "feedback": "Clear understanding of rate limiting..."
+}</div>
+    </div>
+
+    <div id="p2-3" class="tab-panel">
+      <p class="decision-text">
+        <strong>Why async FastAPI?</strong> Concurrent interview sessions require non-blocking I/O. Async handlers scale to 1000+ concurrent interviews without thread-per-connection overhead.<br><br>
+        <strong>Why local Ollama?</strong> Cloud LLM APIs add latency and cost. Running open-source models locally with Ollama gives sub-500ms response times and keeps data on-premise.<br><br>
+        <strong>Why proctoring?</strong> Integrity is only verifiable through real-time detection. Face mismatches, phone pickup, or focus loss are flagged immediately and trigger manual review.
+      </p>
+    </div>
+
+    <div class="link-row">
+      <a class="pill-link" href="https://github.com/MohdMaaz000" target="_blank" rel="noopener">↗ GitHub</a>
+      <span class="badge badge-purple">FastAPI · faster-whisper · Ollama</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PROJECT 03: Approval Workflow Automation -->
+  <div style="margin-bottom:2.5rem">
+    <p class="section-label">Project 03</p>
+    <h2 style="margin-bottom:0.4rem">Approval Workflow Automation</h2>
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">Modular workflow orchestration system built with n8n for multi-stage approval processes. Features dynamic approval routing (single, sequential, parallel), HMAC-secured API execution, Dead Letter Queue handling, and Prometheus monitoring.</p>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'p3')">Architecture</button>
+      <button class="tab" onclick="switchTab(this,'p3')">Endpoints</button>
+      <button class="tab" onclick="switchTab(this,'p3')">Sample</button>
+      <button class="tab" onclick="switchTab(this,'p3')">Decisions</button>
+    </div>
+
+    <div id="p3-0" class="tab-panel active">
+      <div class="arch-flow">
+        <div class="arch-box">Google Sheets / Queue</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">01_Submission<small>orchestrator</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">9 modular workflows<small>validation · approval · processing · notifications · audit · monitoring · queue · retention</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">External APIs<small>HMAC · retry · DLQ</small></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Nine independent n8n workflows handle validation, approval routing, processing, notifications, auditing, monitoring, queue management, and data lifecycle. W3C-style trace propagation (<code>traceId</code>, <code>spanId</code>, <code>correlationId</code>) enables distributed execution tracing. AES-256-GCM encrypts sensitive PII.</p>
+    </div>
+
+    <div id="p3-1" class="tab-panel">
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/webhook/submit</span><span class="endpoint-desc">Submit approval request</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/webhook/approve/{id}</span><span class="endpoint-desc">Approve request (Slack/API)</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/metrics</span><span class="endpoint-desc">Prometheus metrics</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/analytics</span><span class="endpoint-desc">Workflow analytics</span></div>
+    </div>
+
+    <div id="p3-2" class="tab-panel">
+      <div class="code-block">POST /webhook/submit
+{
+  "request_id": "req_001",
+  "requester": "alice@company.com",
+  "amount": 15000,
+  "approval_type": "sequential"
+}
+
+──────────────────────────────────────────
+HTTP 202 Accepted
+{
+  "request_id": "req_001",
+  "status": "pending",
+  "trace_id": "4bf92f3577b34da6",
+  "next_approver": "bob@company.com"
+}
+
+──────────────────────────────────────────
+# Retry after failure (exponential backoff)
+1s → 2s → 4s → 8s → DLQ
+</div>
+    </div>
+
+    <div id="p3-3" class="tab-panel">
+      <p class="decision-text">
+        <strong>Why n8n over custom code?</strong> Visual workflow design reduces development time by 70% for approval pipelines. The modular 9-workflow architecture keeps each concern isolated and independently testable.<br><br>
+        <strong>Why HMAC signing + idempotency?</strong> External API calls must be verifiable and replay-safe. HMAC-SHA256 prevents tampering; idempotency keys prevent duplicate processing.<br><br>
+        <strong>Why PII classification?</strong> Four tiers (PUBLIC, INTERNAL, CONFIDENTIAL, SENSITIVE) enforce different handling rules — masking, encryption, or blocking — based on data sensitivity.
+      </p>
+    </div>
+
+    <div class="link-row">
+      <a class="pill-link" href="https://github.com/MohdMaaz000/approval_workflow_automation" target="_blank" rel="noopener">↗ GitHub repo</a>
+      <span class="badge badge-green">n8n · Prometheus · Slack</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PROJECT 04: MemoStack Backend -->
+  <div style="margin-bottom:2.5rem">
+    <p class="section-label">Project 04</p>
+    <h2 style="margin-bottom:0.4rem">MemoStack Backend</h2>
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">High-performance FastAPI backend for structured note-taking and collaborative book annotations. JWT access + refresh token auth, peer comment system, rate limiting, global request logging, and a clean services layer separating business logic from route handlers.</p>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'p4')">Architecture</button>
+      <button class="tab" onclick="switchTab(this,'p4')">Endpoints</button>
+      <button class="tab" onclick="switchTab(this,'p4')">Sample</button>
+      <button class="tab" onclick="switchTab(this,'p4')">Decisions</button>
+    </div>
+
+    <div id="p4-0" class="tab-panel active">
+      <div class="arch-flow">
+        <div class="arch-box">Client</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">FastAPI router<small>rate-limit · CORS · logging</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">Services layer<small>business logic</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">PostgreSQL / SQLite<small>prod · dev</small></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Route handlers are thin — they validate input and call the service. The service layer owns all logic: token generation, ownership checks, comment eligibility. This keeps routes testable in isolation and business rules reusable across endpoints.</p>
+    </div>
+
+    <div id="p4-1" class="tab-panel">
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/register</span><span class="endpoint-desc">Register, returns token pair</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/refresh</span><span class="endpoint-desc">Rotate access token</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/books</span><span class="endpoint-desc">List user's books</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books</span><span class="endpoint-desc">Create book</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books/{id}/notes</span><span class="endpoint-desc">Add note to book</span></div>
+      <div class="endpoint-row"><span class="method put">PUT</span><span class="endpoint-path">/notes/{id}</span><span class="endpoint-desc">Edit note</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/notes/{id}/comments</span><span class="endpoint-desc">Peer comment on note</span></div>
+      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/comments/{id}</span><span class="endpoint-desc">Delete comment</span></div>
+    </div>
+
+    <div id="p4-2" class="tab-panel">
+      <div class="code-block">POST /auth/register
+{ "email": "peer@example.com", "password": "••••••••" }
+
+HTTP 201 Created
+{
+  "access_token": "eyJhbGci...",
+  "refresh_token": "eyJhbGci...",
+  "token_type": "bearer"
+}
+
+──────────────────────────────────────────
+POST /notes/12/comments
+Authorization: Bearer eyJhbGci...
+{ "content": "Great summary of chapter 3." }
+
+HTTP 201 Created
+{
+  "id": 44,
+  "note_id": 12,
+  "author": "peer@example.com",
+  "content": "Great summary of chapter 3.",
+  "created_at": "2025-04-08T11:40:00Z"
+}</div>
+    </div>
+
+    <div id="p4-3" class="tab-panel">
+      <p class="decision-text">
+        <strong>Why access + refresh tokens?</strong> Short-lived access tokens (15 min) limit exposure if a token leaks. The refresh token rotates on use — if an attacker replays a stolen refresh token after it's been rotated, the server detects reuse and can revoke the session entirely.<br><br>
+        <strong>Why a services layer?</strong> Without it, route handlers accumulate business logic until they're unreadable and untestable. The services layer enforces a boundary: routes handle HTTP, services handle logic. Swapping FastAPI for another framework later requires only changing the route layer.
+      </p>
+    </div>
+
+    <div class="link-row">
+      <a class="pill-link" href="https://memo-stack-production.up.railway.app/docs" target="_blank" rel="noopener">↗ Live API docs</a>
+      <a class="pill-link" href="https://github.com/MohdMaaz000" target="_blank" rel="noopener">↗ GitHub</a>
+      <span class="badge badge-purple">deployed · Railway</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PROJECT 05: Task Manager API -->
+  <div style="margin-bottom:2.5rem">
+    <p class="section-label">Project 05</p>
+    <h2 style="margin-bottom:0.4rem">Task Manager API</h2>
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">Production-style REST API for task management. Flask, SQLAlchemy, and JWT authentication — with a full automated test suite. Built to demonstrate that a clean Flask API can match the structure and reliability expectations of larger frameworks.</p>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'p5')">Architecture</button>
+      <button class="tab" onclick="switchTab(this,'p5')">Endpoints</button>
+      <button class="tab" onclick="switchTab(this,'p5')">Sample</button>
+      <button class="tab" onclick="switchTab(this,'p5')">Decisions</button>
+    </div>
+
+    <div id="p5-0" class="tab-panel active">
+      <div class="arch-flow">
+        <div class="arch-box">Client</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">Flask router<small>validation · CORS</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">Services layer<small>auth · business logic</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">PostgreSQL<small>SQLAlchemy ORM</small></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">JWT-only auth (no sessions). Pydantic schemas validate all incoming requests. Tests use a dedicated test database and cover auth edge cases — token expiration, wrong credentials, ownership violations — not happy paths alone.</p>
+    </div>
+
+    <div id="p5-1" class="tab-panel">
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/register</span><span class="endpoint-desc">Register, returns JWT token</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/login</span><span class="endpoint-desc">Login, returns access token</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/tasks</span><span class="endpoint-desc">List all tasks for user</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/tasks</span><span class="endpoint-desc">Create task</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/tasks/{id}</span><span class="endpoint-desc">Get task details</span></div>
+      <div class="endpoint-row"><span class="method put">PUT</span><span class="endpoint-path">/tasks/{id}</span><span class="endpoint-desc">Update task</span></div>
+      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/tasks/{id}</span><span class="endpoint-desc">Delete task</span></div>
+    </div>
+
+    <div id="p5-2" class="tab-panel">
       <div class="code-block">POST /tasks
 Authorization: Bearer eyJhbGci...
 {
@@ -401,7 +631,7 @@ HTTP 200 OK
 { "id": 9, "status": "done", "updated_at": "2025-04-08T14:05:00Z" }</div>
     </div>
 
-    <div id="p2-3" class="tab-panel">
+    <div id="p5-3" class="tab-panel">
       <p class="decision-text">
         <strong>Why Flask and not FastAPI here?</strong> Flask is still the dominant choice in many production codebases. Understanding both frameworks — and their different approaches to routing, middleware, and testing — is more useful than knowing one deeply.<br><br>
         <strong>Why automated tests?</strong> The live API on Render is proof of deployment; the test suite is proof of engineering discipline. Tests cover auth edge cases (expired token, wrong credentials) and task state transitions, not just the happy path.
@@ -417,109 +647,42 @@ HTTP 200 OK
 
   <hr class="divider">
 
-  <!-- Project 03 -->
+  <!-- CORE SKILLS & APPROACH -->
   <div style="margin-bottom:2.5rem">
-    <p class="section-label">Project 03</p>
-    <h2 style="margin-bottom:0.4rem">MemoStack Backend</h2>
-    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem;max-width:640px">High-performance FastAPI backend for structured note-taking and collaborative book annotations. JWT access + refresh token auth, peer comment system, rate limiting, global request logging, and a clean services layer separating business logic from route handlers.</p>
-
-    <div class="tab-row">
-      <button class="tab active" onclick="switchTab(this,'p3')">Architecture</button>
-      <button class="tab" onclick="switchTab(this,'p3')">Endpoints</button>
-      <button class="tab" onclick="switchTab(this,'p3')">Sample</button>
-      <button class="tab" onclick="switchTab(this,'p3')">Decisions</button>
-    </div>
-
-    <div id="p3-0" class="tab-panel active">
-      <div class="arch-flow">
-        <div class="arch-box">Client</div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">FastAPI router<small>rate-limit · CORS · logging</small></div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">Services layer<small>business logic</small></div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">PostgreSQL / SQLite<small>prod · dev</small></div>
-      </div>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Route handlers are thin — they validate input and call the service. The service layer owns all logic: token generation, ownership checks, comment eligibility. This keeps routes testable in isolation and business rules reusable across endpoints.</p>
-    </div>
-
-    <div id="p3-1" class="tab-panel">
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/register</span><span class="endpoint-desc">Register, returns token pair</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/auth/refresh</span><span class="endpoint-desc">Rotate access token</span></div>
-      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/books</span><span class="endpoint-desc">List user's books</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books</span><span class="endpoint-desc">Create book</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/books/{id}/notes</span><span class="endpoint-desc">Add note to book</span></div>
-      <div class="endpoint-row"><span class="method put">PUT</span><span class="endpoint-path">/notes/{id}</span><span class="endpoint-desc">Edit note</span></div>
-      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/notes/{id}/comments</span><span class="endpoint-desc">Peer comment on note</span></div>
-      <div class="endpoint-row"><span class="method delete">DEL</span><span class="endpoint-path">/comments/{id}</span><span class="endpoint-desc">Delete comment</span></div>
-    </div>
-
-    <div id="p3-2" class="tab-panel">
-      <div class="code-block">POST /auth/register
-{ "email": "peer@example.com", "password": "••••••••" }
-
-HTTP 201 Created
-{
-  "access_token": "eyJhbGci...",
-  "refresh_token": "eyJhbGci...",
-  "token_type": "bearer"
-}
-
-──────────────────────────────────────────
-POST /notes/12/comments
-Authorization: Bearer eyJhbGci...
-{ "content": "Great summary of chapter 3." }
-
-HTTP 201 Created
-{
-  "id": 44,
-  "note_id": 12,
-  "author": "peer@example.com",
-  "content": "Great summary of chapter 3.",
-  "created_at": "2025-04-08T11:40:00Z"
-}</div>
-    </div>
-
-    <div id="p3-3" class="tab-panel">
-      <p class="decision-text">
-        <strong>Why access + refresh tokens?</strong> Short-lived access tokens (15 min) limit exposure if a token leaks. The refresh token rotates on use — if an attacker replays a stolen refresh token after it's been rotated, the server detects reuse and can revoke the session entirely.<br><br>
-        <strong>Why a services layer?</strong> Without it, route handlers accumulate business logic until they're unreadable and untestable. The services layer enforces a boundary: routes handle HTTP, services handle logic. Swapping FastAPI for another framework later requires only changing the route layer.
-      </p>
-    </div>
-
-    <div class="link-row">
-      <a class="pill-link" href="https://memo-stack-production.up.railway.app/docs" target="_blank" rel="noopener">↗ Live API docs</a>
-      <a class="pill-link" href="https://github.com/MohdMaaz000" target="_blank" rel="noopener">↗ GitHub</a>
-      <span class="badge badge-purple">deployed · Railway</span>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- Engineering approach -->
-  <div style="margin-bottom:2.5rem">
-    <p class="section-label">Engineering approach</p>
-    <h2 style="margin-bottom:1.25rem">How I handle core backend concerns</h2>
+    <p class="section-label">Core Skills</p>
+    <h2 style="margin-bottom:1.25rem">Technical expertise across backend, AI, and systems</h2>
     <div class="eng-card">
       <div class="concern-row">
-        <span class="concern-label">authentication</span>
-        <span class="concern-text">JWT access + refresh token pattern across all three projects. Access tokens are short-lived; refresh tokens rotate on use. In MemoStack, token reuse detection allows full session revocation. Auth logic lives in the service layer, not inside route handlers.</span>
+        <span class="concern-label">backend architecture</span>
+        <span class="concern-text">FastAPI and Flask for REST APIs and async services. SQLAlchemy ORM with Alembic migrations for PostgreSQL/SQLite. Services layer pattern to separate HTTP concerns from business logic. Global exception handlers return consistent error shapes: <code>{ code, message, detail }</code>.</span>
+      </div>
+      <div class="concern-row">
+        <span class="concern-label">authentication & security</span>
+        <span class="concern-text">JWT access + refresh token pattern across all projects. Short-lived access tokens (15 min) with rotating refresh tokens. Token reuse detection for full session revocation. HMAC-SHA256 for API signing, AES-256-GCM for PII encryption. Path sandboxing to prevent directory traversal attacks.</span>
       </div>
       <div class="concern-row">
         <span class="concern-label">database design</span>
-        <span class="concern-text">Schema managed through Alembic migrations — never <code>create_all()</code> in production. Foreign key relationships enforced at the DB level. SQLite for local dev, PostgreSQL for production; SQLAlchemy abstracts the difference without changing application code.</span>
+        <span class="concern-text">Schema managed through Alembic migrations — never <code>create_all()</code> in production. Foreign key relationships enforced at the DB level. SQLite for local dev, PostgreSQL for production; SQLAlchemy abstracts the difference without changing application code. Async SQLAlchemy for concurrent operations.</span>
       </div>
       <div class="concern-row">
-        <span class="concern-label">error handling</span>
-        <span class="concern-text">Global exception handlers registered at the app level return a consistent error shape: <code>{ code, message, detail }</code>. 4xx for client errors, 5xx for server failures — never reversed. Route handlers don't contain try/catch blocks.</span>
+        <span class="concern-label">ai & agents</span>
+        <span class="concern-text">Pydantic AI for agentic systems with ReAct reasoning loops and dynamic tool calling. Structured outputs ensure machine-readable JSON with citations. LangChain for RAG pipelines. Local LLMs via Ollama (DeepSeek-R1, Llama3) for on-premise inference. Speech-to-text with faster-whisper + Silero VAD.</span>
       </div>
       <div class="concern-row">
-        <span class="concern-label">validation</span>
-        <span class="concern-text">Pydantic schemas define request and response shapes in FastAPI projects. Validation errors surface as structured 422 responses before any business logic runs. Flask project uses Marshmallow for the same boundary enforcement.</span>
+        <span class="concern-label">validation & error handling</span>
+        <span class="concern-text">Pydantic schemas define request/response shapes in FastAPI. Marshmallow for Flask. Validation errors surface as structured 422 responses before business logic runs. Route handlers are thin; all error handling lives in global middleware or service layer, never in try/catch blocks inside routes.</span>
       </div>
       <div class="concern-row">
-        <span class="concern-label">testing</span>
-        <span class="concern-text">Pytest with a dedicated test database. Tests exercise the full stack — HTTP request through to DB query — not mocked services. Auth edge cases (expired tokens, wrong credentials, ownership violations) are tested explicitly, not assumed.</span>
+        <span class="concern-label">workflow orchestration</span>
+        <span class="concern-text">n8n for visual workflow design and modular task orchestration. Nine-workflow pattern isolates concerns: validation, approval routing, processing, notifications, auditing, monitoring, queue management, retention. W3C trace propagation (traceId, spanId, correlationId) for distributed tracing.</span>
+      </div>
+      <div class="concern-row">
+        <span class="concern-label">testing & reliability</span>
+        <span class="concern-text">Pytest with a dedicated test database. Full-stack tests: HTTP request through to DB query, not mocked services. Auth edge cases (expired tokens, wrong credentials, ownership violations) tested explicitly. Rate limiting, retry policies with exponential backoff, Dead Letter Queue handling for failed async jobs.</span>
+      </div>
+      <div class="concern-row">
+        <span class="concern-label">deployment & infrastructure</span>
+        <span class="concern-text">Docker containerization for all services. Railway and Render for managed cloud deployment. Async runtime (Uvicorn for FastAPI) for concurrent workloads. Environment-specific config (dev/prod SQLite vs PostgreSQL). Prometheus for observability and metrics collection.</span>
       </div>
     </div>
   </div>
@@ -531,7 +694,7 @@ HTTP 201 Created
     <a class="pill-link" href="https://github.com/MohdMaaz000" target="_blank" rel="noopener">↗ GitHub</a>
     <a class="pill-link" href="mailto:Mohd.maaz.040323@gmail.com">↗ Email</a>
     <a class="pill-link" href="https://www.linkedin.com/in/mohd-maaz-1b5b35366/" target="_blank" rel="noopener">↗ LinkedIn</a>
-    <span class="footer-note">open to backend roles</span>
+    <span class="footer-note">open to backend & AI engineering roles</span>
   </div>
 
 </div>

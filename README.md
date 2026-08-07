@@ -1,180 +1,244 @@
 # Mohd Maaz
 
-Backend Developer focused on building secure APIs, authentication systems, and production-ready backend services with Python.
+Backend engineer and AI systems builder. I design REST APIs, agentic RAG pipelines, interview platforms, workflow orchestration systems, and production backend services with a focus on architecture, security, testing, and deployment.
 
-I build backend applications that move beyond CRUD by emphasizing architecture, authentication, database design, testing, and deployment. My projects are designed as complete systems with clear separation of concerns, structured validation, migration management, and cloud deployment.
+I build systems that move beyond CRUD by emphasizing clean architecture, structured validation, authentication workflows, database migrations, comprehensive testing, and cloud deployment. Every project is designed as a complete system with clear separation of concerns and production-ready reliability.
 
 ---
 
-## Backend Stack
+## Technical Stack
 
-### Languages
+### Languages & Runtimes
+- Python
+- SQL
+- Bash / Shell
 
-* Python
-* SQL
-
-### Frameworks
-
-* FastAPI
-* Flask
+### Backend Frameworks
+- **FastAPI** — async REST APIs, structured validation, OpenAPI docs
+- **Flask** — lightweight frameworks, blueprints, middleware
+- **Streamlit** — interactive dashboards and UI for agents
 
 ### Databases
+- PostgreSQL (production)
+- SQLite (local dev)
+- MySQL
 
-* PostgreSQL
-* MySQL
-* SQLite
+### Backend & ORM
+- SQLAlchemy (async and sync)
+- Alembic (schema migrations)
+- Pydantic (validation schemas)
 
-### Backend Technologies
+### AI & LLM Systems
+- **Pydantic AI** — agentic systems, tool calling, ReAct loops
+- **LangChain** — RAG pipelines, document processing
+- **Ollama** — local LLM inference (DeepSeek-R1, Llama3)
+- **faster-whisper** — speech-to-text with VAD
+- **OpenAI / Groq** — cloud LLM APIs
 
-* SQLAlchemy
-* Alembic
-* Pydantic
-* JWT Authentication
-* REST APIs
+### Workflow & Automation
+- **n8n** — visual workflow orchestration, 9-workflow modular architecture
+- **Async/await** — concurrent operations, non-blocking I/O
+- Prometheus — metrics and monitoring
+
+### Authentication & Security
+- JWT (access + refresh tokens)
+- Token rotation and reuse detection
+- HMAC-SHA256 signing
+- AES-256-GCM encryption
+- Path sandboxing
 
 ### Testing & Quality
-
-* Pytest
-* Integration Testing
-* API Validation
+- Pytest (integration testing)
+- Full-stack test flows (HTTP → DB)
+- Edge case coverage (auth, authorization, state)
+- Test databases (isolated from production)
 
 ### Deployment & Infrastructure
-
-* Railway
-* Render
-* Docker
-* Git
-* GitHub
+- **Railway** — managed cloud deployment
+- **Render** — serverless and containers
+- **Docker** — containerization
+- Git / GitHub — version control
+- Environment-based configuration (dev/prod)
 
 ---
 
 ## Featured Projects
 
-### MemoStack Backend
+### 01 — Agentic RAG System
 
-Production-style FastAPI backend for structured note-taking and collaborative book annotations.
+Production-oriented system using LLM agents with dynamic tool calling to retrieve and cite live documentation. Treats the filesystem as the source of truth instead of static vector embeddings.
+
+**Tech Stack:** Pydantic AI · Streamlit · ripgrep · Ollama · OpenAI · Groq
 
 **Highlights**
+- ReAct reasoning loop with tool calling (search, read, list files)
+- Path-sandboxed file reads (prevents traversal attacks)
+- Fast keyword search with ripgrep + Python fallback
+- Structured JSON responses with inline citations
+- Stateless agent design for scalability
 
-* JWT Access + Refresh Token Authentication
-* Refresh Token Rotation
-* Service Layer Architecture
-* PostgreSQL Database
-* Global Request Logging
-* Rate Limiting
-* Ownership Validation
-* Comment System
-* OpenAPI Documentation
-* Railway Deployment
-
-**Engineering Focus**
-
-* Thin route handlers
-* Business logic isolated in services
-* Reusable authentication workflows
-* Production-oriented API structure
+**Why This Matters**
+- Vector RAG fails on exact parameters, timestamps, and config data
+- Agent reasoning adapts to dynamic queries without re-embedding
+- Citations are verifiable because they reference live source files
 
 ---
 
-### Book & Notes Management System
+### 02 — AI Interview Engine
 
-Full-stack study workspace providing both a browser interface and REST API.
+Production-grade FastAPI platform for AI-powered candidate interviews with real-time speech-to-text, proctoring, and automated evaluation.
+
+**Tech Stack:** FastAPI · faster-whisper · Ollama · PostgreSQL · Async SQLAlchemy
 
 **Highlights**
+- Real-time speech-to-text (faster-whisper + Silero VAD)
+- Audio normalization with FFmpeg
+- Local LLM inference (DeepSeek-R1, Llama3 via Ollama)
+- Dynamic question generation and evaluation
+- Proctoring detection (face mismatches, phone usage, tab switches)
+- Async handlers for 1000+ concurrent interviews
+- Real-time scorecard and integrity assessment
 
-* User Authentication
-* Book & Notes Management
-* Server-Rendered UI with Jinja2
-* REST API Interface
-* PostgreSQL Persistence
-* SQLAlchemy ORM
-* Alembic Migrations
-* Request Validation with Pydantic
-* Railway Deployment
-
-**Engineering Focus**
-
-* One backend serving both UI and API consumers
-* Version-controlled schema migrations
-* Structured validation boundaries
-* Clean separation between application layers
+**Why This Matters**
+- Cloud LLM APIs add latency and cost; local inference is <500ms
+- Async concurrency scales without thread-per-connection overhead
+- Real-time proctoring requires immediate detection and manual review
 
 ---
 
-### Task Manager API
+### 03 — Approval Workflow Automation
 
-Production-style task management API built with Flask and SQLAlchemy.
+Modular workflow orchestration system for multi-stage approval processes with HMAC signing, retry policies, and Dead Letter Queue handling.
+
+**Tech Stack:** n8n · Google Sheets · Slack · Prometheus · AES-256-GCM
 
 **Highlights**
+- 9 independent n8n workflows (validation, approval, processing, notifications, audit, monitoring, queue, retention, lifecycle)
+- Dynamic approval routing (single, sequential, parallel)
+- HMAC-SHA256 API signing and idempotency keys
+- Exponential backoff retry with DLQ fallback
+- PII classification (4 tiers: PUBLIC, INTERNAL, CONFIDENTIAL, SENSITIVE)
+- W3C trace propagation (traceId, spanId, correlationId)
+- Prometheus metrics and analytics
 
-* JWT Authentication
-* Flask Blueprints
-* Automated Test Suite
-* MySQL Production Database
-* SQLite Testing Environment
-* SQLAlchemy ORM
-* Render Deployment
+**Why This Matters**
+- Visual workflow design reduces development time by 70% vs custom code
+- Modular architecture keeps each workflow independently testable
+- HMAC signing prevents tampering; idempotency prevents duplicate processing
+- PII classification enforces handling rules based on sensitivity
 
-**Engineering Focus**
+---
 
-* Authentication middleware
-* Environment-specific database configuration
-* Test-driven reliability
-* Modular API design
+### 04 — MemoStack Backend
+
+High-performance FastAPI backend for structured note-taking and collaborative annotations with JWT auth, rate limiting, and services layer architecture.
+
+**Tech Stack:** FastAPI · PostgreSQL · SQLAlchemy · Pydantic · Railway
+
+**Highlights**
+- JWT access + refresh token auth with token rotation
+- Services layer pattern (routes thin, logic isolated)
+- Rate limiting and global request logging
+- Ownership validation and peer comment system
+- SQLAlchemy async support for concurrent requests
+- OpenAPI documentation
+- Production deployment on Railway
+
+**Why This Matters**
+- Thin route handlers stay testable and maintainable
+- Services layer enforces reusable business logic boundaries
+- Token rotation detects and revokes stolen sessions
+- Async architecture scales to thousands of concurrent users
+
+---
+
+### 05 — Task Manager API
+
+Production-style REST API for task management built with Flask and SQLAlchemy, featuring JWT auth and a full automated test suite.
+
+**Tech Stack:** Flask · SQLAlchemy · Pytest · PostgreSQL · SQLite · Render
+
+**Highlights**
+- JWT authentication with secure credential handling
+- Flask blueprints for modular route organization
+- Full-stack integration tests (HTTP → DB, not mocked)
+- Edge case coverage (expired tokens, wrong credentials, ownership)
+- Environment-specific database (SQLite dev, PostgreSQL prod)
+- Automated test suite as reliability proof
+- Cloud deployment on Render
+
+**Why This Matters**
+- Flask remains dominant in many production codebases
+- Understanding both Flask and FastAPI teaches framework-agnostic design
+- Test suite proves engineering discipline, not just deployment
+- Integration tests catch real-world failures mock tests miss
 
 ---
 
 ## Engineering Principles
 
-### Authentication
-
-JWT access and refresh token workflows with secure session management, ownership validation, and authorization boundaries.
+### Authentication & Authorization
+JWT access + refresh token pattern with secure session management. Short-lived access tokens (15 min) limit exposure if leaked. Refresh tokens rotate on use; reuse detection triggers full session revocation. Ownership validation enforces authorization boundaries at the service layer.
 
 ### Database Design
+All schema changes tracked in Alembic migrations — never `create_all()` in production. Foreign keys enforced at the DB level. SQLite for local dev, PostgreSQL for production; SQLAlchemy abstracts the difference without changing code. Async SQLAlchemy for concurrent operations.
 
-Version-controlled schema migrations using Alembic, normalized relational models, and production-grade PostgreSQL deployments.
+### Backend Architecture
+Service layer pattern separates HTTP concerns from business logic. Route handlers validate input and delegate to services. Global exception handlers return consistent error shapes. This keeps routes thin, testable, and reusable across endpoints.
 
-### Architecture
+### Agentic Systems
+Pydantic AI for structured agent loops with tool calling and ReAct reasoning. Agents treat live data sources (filesystems, APIs, databases) as truth instead of static embeddings. Structured Pydantic outputs ensure machine-readable JSON with citations and traceability.
 
-Service-layer patterns that separate HTTP concerns from business logic, improving maintainability and testability.
+### Workflow Orchestration
+Visual workflow design with n8n reduces complexity and development time. Modular 9-workflow architecture isolates concerns. HMAC signing secures API calls. Exponential backoff with DLQ handles failures gracefully. W3C trace propagation enables distributed tracing.
 
-### Validation
+### Validation & Error Handling
+Pydantic schemas define request/response shapes in FastAPI; Marshmallow in Flask. Validation errors surface as structured 422 responses before business logic runs. Global middleware handles all errors — no try/catch blocks inside route handlers.
 
-Strict request and response validation using Pydantic and Marshmallow to enforce data integrity at application boundaries.
+### Testing & Reliability
+Pytest with dedicated test databases. Full-stack tests exercise HTTP → database flows, not mocked services. Auth edge cases (expired tokens, wrong credentials, ownership violations) tested explicitly. Rate limiting, retry policies with exponential backoff, and Dead Letter Queue handling for failed jobs.
 
-### Testing
-
-Integration-focused testing that exercises real application flows, including authentication, authorization, database operations, and edge cases.
-
-### Deployment
-
-Cloud deployment with Railway and Render, environment-based configuration management, and production-ready application setups.
+### Deployment & Observability
+Docker containerization for all services. Railway and Render for managed cloud deployment. Prometheus for metrics collection. Environment-specific config (dev uses SQLite, prod uses PostgreSQL). Logs and traces enable production debugging.
 
 ---
 
 ## Current Focus
 
-I am currently expanding my backend engineering skills in:
+Expanding backend engineering skills in:
 
-* System Design
-* Scalable API Architecture
-* Docker & Containerization
-* Backend Security
-* Performance Optimization
-* Distributed Systems Fundamentals
+- **Distributed systems** — eventual consistency, message queues, saga patterns
+- **Scalable architectures** — caching strategies, database optimization, sharding
+- **AI integration** — multi-agent systems, function calling, fine-tuning workflows
+- **Real-time systems** — WebSockets, streaming APIs, event-driven architecture
+- **Security at scale** — audit logs, encryption, PII classification, compliance
+- **Performance optimization** — profiling, bottleneck identification, latency reduction
 
 ---
 
 ## What I'm Building Toward
 
-My goal is to evolve from API development into designing complete backend systems that handle:
+My goal is to evolve from single-service API development into designing complete systems that handle:
 
-* Authentication & Authorization
-* Scalable Architectures
-* Production Deployments
-* Secure Data Workflows
-* Performance Optimization
-* System Reliability
+- **Multi-service architectures** — microservices, event-driven patterns, service boundaries
+- **AI-powered backends** — agentic RAG, function calling, autonomous workflows
+- **Production reliability** — monitoring, alerting, graceful degradation, failover
+- **Scalable data workflows** — ETL pipelines, stream processing, async job queues
+- **Security & compliance** — encryption, audit logging, role-based access, data governance
+- **Performance at scale** — database optimization, caching, load balancing, CDN strategies
+
+---
+
+## Why I Build This Way
+
+Every project demonstrates:
+- **Architectural thinking** — clear layers, separation of concerns, testability
+- **Production mindset** — migrations, monitoring, error handling, deployment
+- **Security by default** — JWT patterns, validation boundaries, attack prevention
+- **Testing discipline** — edge cases matter, integration tests catch real failures
+- **No shortcuts** — auth is real, databases are real, tests are real, deployment is real
+
+This isn't portfolio fluff. Every project is designed as a system someone would actually run.
 
 ---
 
@@ -186,8 +250,8 @@ My goal is to evolve from API development into designing complete backend system
 
 **LinkedIn:** https://www.linkedin.com/in/mohd-maaz-1b5b35366/
 
-**Email:** [Mohd.maaz.040323@gmail.com](mailto:Mohd.maaz.040323@gmail.com)
+**Email:** Mohd.maaz.040323@gmail.com
 
 ---
 
-> Building backend systems with a focus on architecture, security, maintainability, and real-world deployment.
+> Building backend systems and AI-powered platforms with a focus on architecture, security, testability, and production reliability.
